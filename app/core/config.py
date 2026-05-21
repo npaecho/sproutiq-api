@@ -5,8 +5,8 @@ class Settings(BaseSettings):
 
     DATABASE_URL: str
 
-    AWS_REGION: str
-    AWS_SECRET_NAME: str
+    AWS_REGION: str | None = None
+    AWS_SECRET_NAME: str | None = None
 
     JWT_SECRET: str
     JWT_ALGORITHM: str = "HS256"

@@ -1,47 +1,38 @@
 import uuid
 
 from sqlalchemy import (
+    Column,
     String,
-    Integer,
-    DateTime,
-    Boolean,
+    Boolean
 )
+
 from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
 
+
 class User(Base):
+
     __tablename__ = "users"
 
-    user_id: Mapped[uuid.UUID] = mapped_column(
+    user_id = Column(
         UUID(as_uuid=True),
         primary_key=True,
-        default=uuid.uuid4,
+        default=uuid.uuid4
     )
 
-    username: Mapped[str] = mapped_column(
-        String,
+    username = Column(
+        String(255),
         unique=True,
-        nullable=False,
+        nullable=False
     )
 
-    password_hash: Mapped[str]
-
-    phone_number: Mapped[str | None]
-
-    totp_secret: Mapped[str | None]
-
-    recovery_codes: Mapped[str | None]
-
-    failed_attempts: Mapped[int] = mapped_column(
-        Integer,
-        default=0,
+    password_hash = Column(
+        String,
+        nullable=False
     )
 
-    lockout_until: Mapped[DateTime | None]
-
-    is_2fa_enabled: Mapped[bool] = mapped_column(
+    is_active = Column(
         Boolean,
-        default=False,
+        default=True
     )

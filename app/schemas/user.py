@@ -1,33 +1,45 @@
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import (
+    BaseModel,
+    EmailStr,
+    Field
+)
+
 from uuid import UUID
-from datetime import datetime
-from typing import Optional, List
+
 
 class UserBase(BaseModel):
+
     username: EmailStr
-    phone_number: Optional[str] = None
+
 
 class UserCreate(UserBase):
+
+    password: str = Field(
+        min_length=8,
+        max_length=64
+    )
+
+
+class UserLogin(BaseModel):
+
+    username: EmailStr
+
     password: str
 
-class UserInDB(UserBase):
-    user_id: UUID
-    password: str  # Hashed (encrypted at DB or app level per spec)
-    recovery_codes: List[str]  # Encrypted
-    totp_secret: Optional[str] = None  # Encrypted
-    lockout_until: Optional[datetime] = None
-    failed_attempts: int = 0
-
-    model_config = {"from_attributes": True}
 
 class UserResponse(UserBase):
+
     user_id: UUID
-    is_2fa_enabled: bool = False
 
-# Token schemas
+    is_active: bool
+
+    model_config = {
+        "from_attributes": True
+    }
+
+
 class Token(BaseModel):
-    access_token: str
-    token_type: str = "bearer"
 
-class TokenData(BaseModel):
-    username: Optional[str] = None
+    access_token: str
+
+    token_type: str = "bearer"
